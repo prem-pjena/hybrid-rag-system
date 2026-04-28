@@ -1,198 +1,216 @@
 # 🚀 GenAI Backend System
 
-A modular AI backend system built using FastAPI, focused on integrating Large Language Models (LLMs), routing strategies, and Retrieval-Augmented Generation (RAG) into a structured and scalable architecture.
+A production-minded GenAI backend built with FastAPI and local LLM integration. This project focuses on backend architecture, model routing, observability, and scalable AI system design — not just calling an LLM.
 
 ---
 
 ## 🧠 Overview
 
-This project is being developed incrementally to build a production-oriented GenAI backend system. The focus is not just on using LLMs, but on designing a complete backend pipeline that handles user queries efficiently through structured components such as routing, retrieval, and response generation.
+This system is being developed as a real-world AI backend project with a strong focus on engineering fundamentals and production thinking.
 
-The system is designed with real-world considerations:
+Instead of building a simple chatbot, the goal is to build a structured backend that can:
 
-* Separation of API and logic layers
-* Cost-aware model usage through routing
-* Modular and extensible architecture
-* Improving response quality through structured pipelines
+- Receive and validate user requests
+- Route queries intelligently
+- Use LLMs efficiently
+- Track latency and token usage
+- Scale into RAG / multi-model systems later
 
----
+Core engineering principles followed:
 
-## 📊 Current Progress (Completed till Day 4)
-
----
-
-### 🔹 Day 1 — System Thinking & Model Fundamentals
-
-* Learned core AI concepts: AI vs ML vs DL vs LLM
-* Understood model abstraction: `f(x) → y`
-* Designed basic system pipeline:
-  `Input → Process → Output → Feedback`
-* Developed initial understanding of debugging and failure cases
-
-👉 Outcome: Established strong system thinking mindset
+- Separation of concerns  
+- Modular architecture  
+- Cost-aware system design  
+- Observability first  
+- Scalability mindset
 
 ---
 
-### 🔹 Day 2 — Backend Entry Point (FastAPI)
+## 🏗️ Current Architecture
 
-* Built FastAPI application with structured routing
-* Created API endpoint (`/predict`)
-* Separated API layer from business logic
-* Understood deterministic vs probabilistic systems
-
-👉 Outcome: System exposed via API layer
-
----
-
-### 🔹 Day 3 — Routing & Model Strategy (SLM Thinking)
-
-* Implemented query classification (simple vs complex)
-* Built routing logic to simulate model selection
-* Introduced cost vs latency vs accuracy trade-offs
-* Designed system for efficient model usage
-
-👉 Outcome: Cost-aware and scalable system design
-
----
-
-### 🔹 Day 4 — LLM Integration
-
-* Integrated LLM-based response generation
-* Built `/chat` endpoint for prompt-based interaction
-* Learned core LLM concepts:
-
-  * Tokens and context window
-  * Next-token prediction
-  * Temperature
-  * Hallucination
-
-👉 Outcome: Functional LLM-powered backend system
+    Client
+      ↓
+    FastAPI App
+      ↓
+    /chat Endpoint
+      ↓
+    Request Validation
+      ↓
+    LLMService
+      ├── build_prompt()
+      ├── call_llm()
+      └── generate_reply()
+      ↓
+    Ollama Local Model
+      ↓
+    Structured JSON Response
 
 ---
 
-## ⚙️ Current System Flow
+## 📁 Current Project Structure
 
-```id="flow456"
-User Request
- → FastAPI API Layer
- → Query Classification
- → Routing Logic
- → LLM Processing
- → Response
-```
+    project1/
+    ├── router/
+    │   ├── classifier.py
+    │   ├── model_router.py
+    │   └── chat_router.py
+    ├── service/
+    │   └── llm_service.py
+    ├── core/
+    │   └── config.py
+    ├── main.py
+    ├── requirements.txt
+    ├── .env
+    └── README.md
 
 ---
 
 ## ✅ Features Implemented
 
-* FastAPI backend with structured endpoints
-* Modular architecture (API, router, service layers)
-* Query classification and routing system
-* Basic LLM integration for response generation
-* Initial system design for scalability
+### Backend Engineering
+
+- FastAPI server  
+- Structured route handling  
+- Layered architecture  
+- Environment config management
+
+### AI System Design
+
+- Prompt-based LLM backend  
+- Query complexity classifier  
+- Model routing logic  
+- Local LLM integration via Ollama
+
+### Observability
+
+- Response latency tracking  
+- Input/output token tracking  
+- Structured JSON responses
 
 ---
 
-## 🚧 Future Development Plan
+## 🔌 API Usage
 
-The system will be extended step-by-step into a more advanced AI backend with the following capabilities:
+### POST `/chat`
 
----
+### Request
 
-### 🔵 Phase 1 — Embeddings & Semantic Search
+    {
+      "message": "Explain Python loops"
+    }
 
-* Convert text into embeddings
-* Implement similarity search using vector database (FAISS)
-* Retrieve relevant context for queries
+### Response
 
----
-
-### 🔵 Phase 2 — Retrieval-Augmented Generation (RAG)
-
-* Integrate retrieval with LLM responses
-* Inject context into prompts for better accuracy
-* Improve answer relevance using retrieved data
-
----
-
-### 🔵 Phase 3 — Prompt Engineering & Optimization
-
-* Design structured prompts
-* Improve output consistency and formatting
-* Introduce prompt tuning and evaluation
+    {
+      "success": true,
+      "data": {
+        "result": "...",
+        "metrics": {
+          "latency_ms": 820,
+          "input_tokens": 18,
+          "output_tokens": 64,
+          "total_tokens": 82
+        }
+      }
+    }
 
 ---
 
-### 🔴 Phase 4 — Advanced Retrieval System
+## ⚙️ Run Locally
 
-* Hybrid search (vector + keyword-based)
-* Re-ranking of retrieved results
-* Context filtering and pruning
+### 1. Create Virtual Environment
 
----
+    python3 -m venv venv
+    source venv/bin/activate
 
-### 🔴 Phase 5 — Reliability & Validation
+### 2. Install Dependencies
 
-* Add output validation mechanisms
-* Handle incorrect or hallucinated responses
-* Implement retry and correction strategies
+    pip install -r requirements.txt
 
----
+### 3. Run Ollama
 
-### 🔴 Phase 6 — Performance & Scalability
+    ollama serve
 
-* Introduce caching mechanisms
-* Optimize response latency
-* Improve system efficiency
+### 4. Start API Server
 
----
-
-### 🔴 Phase 7 — Observability & Evaluation
-
-* Add logging and monitoring
-* Track system performance and output quality
-* Enable debugging of AI pipelines
-
----
-
-## 🎯 Final System Goal
-
-The final system aims to become a complete GenAI backend that includes:
-
-* Intelligent query routing
-* Retrieval-Augmented Generation (RAG)
-* Context-aware response generation
-* Optimized prompt pipelines
-* Reliable and validated outputs
-* Scalable backend architecture
+    uvicorn main:app --reload
 
 ---
 
 ## 🧱 Tech Stack
 
-* **Backend:** FastAPI
-* **Language:** Python
-* **LLM:** Local LLM (Ollama) / API-based models
-* **Vector DB (planned):** FAISS
-* **Tools:** Postman, Git
+- Python  
+- FastAPI  
+- Pydantic  
+- Ollama  
+- python-dotenv  
+- Uvicorn  
+- Git
+
+---
+
+## 🚧 Future Roadmap
+
+### Reliability
+
+- Retry logic  
+- Timeout handling  
+- Fallback models  
+- Error logging
+
+### Performance
+
+- Redis caching  
+- Async endpoints  
+- Streaming responses
+
+### RAG System
+
+- Embeddings  
+- FAISS / Vector DB  
+- Retrieval pipelines
+
+### Production Scale
+
+- Authentication  
+- Monitoring dashboards  
+- Docker deployment  
+- CI/CD
+
+---
+
+## 💰 Engineering Principles Used
+
+- Build maintainable systems  
+- Measure systems early  
+- Route compute intelligently  
+- Keep components loosely coupled  
+- Avoid overengineering
 
 ---
 
 ## 📌 Status
 
-🚧 Active Development
-📈 Incremental progress with system-first approach
+🚧 Active Development  
+📈 Built with production mindset
 
 ---
 
-## 🔗 Repository
+## 👨‍💻 Author
 
-https://github.com/prempjena
+Prem Prakash Jena
 
----
-
-## 🤝 Note
-
-This project is being built with a focus on strong fundamentals, system design, and real-world backend development practices for AI systems, progressing step-by-step toward a production-ready architecture.
+GitHub: https://github.com/prempjena
 
 ---
+
+## 🎯 Final Goal
+
+Build a production-grade GenAI backend capable of:
+
+- Multi-model routing  
+- RAG pipelines  
+- Cost optimization  
+- Low latency responses  
+- Reliable AI APIs  
+- Interview-ready architecture
