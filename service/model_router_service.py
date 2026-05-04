@@ -1,4 +1,4 @@
-from .classifier import classify
+from .classifier_service import classify
 
 
 def route(query: str) -> dict:
@@ -10,10 +10,12 @@ def route(query: str) -> dict:
     ):
         return {
             "model": "slm",
-            "reason": "simple_high_confidence"
+            "reason": "simple_high_confidence",
+            "classification": classification
         }
 
     return {
         "model": "llm",
-        "reason": "fallback_low_confidence_or_complex"
+        "reason": "complex_or_low_confidence",
+        "classification": classification
     }
